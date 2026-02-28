@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#255F36",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#172210",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .neon-border {
+            border: 1px solid rgba(37, 95, 54, 0.3);
+        }
+        .green-line-accent {
+            background: linear-gradient(90deg, transparent 0%, #255F36 50%, transparent 100%);
+            height: 1px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-primary/20 bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">apparel</span>
+<h1 class="text-2xl font-bold tracking-tighter text-slate-100">SOYF</h1>
+</div>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-sm font-medium hover:text-primary transition-colors duration-300 ease-in-out uppercase tracking-widest" href="#services">Services</a>
+<a class="text-sm font-medium hover:text-primary transition-colors duration-300 ease-in-out uppercase tracking-widest" href="#philosophy">Philosophy</a>
+<a class="text-sm font-medium hover:text-primary transition-colors duration-300 ease-in-out uppercase tracking-widest" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-background-dark px-6 py-2 rounded-full text-sm font-bold uppercase tracking-tighter hover:scale-105 transition-transform transition-colors duration-300 ease-in-out hover:bg-primary/90">
+                    Start Production
+                </button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-background-dark/60 via-background-dark/20 to-background-dark z-10"></div>
+<img alt="Industrial sewing machine and premium fabric" class="w-full h-full object-cover" data-alt="High-impact image of industrial sewing machines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9H5GkXuCob9vCMqVcmrdTOmIwOweHDBIQ5sAkgRT-4Xtp_fCLaEY2JmG54z5I89lazx874K4mNMdKeYlvGsCKfQZfNa2amPF_vwPlpEAEG9uK2kmvC0e3nttkPQbFI4FqUaOVsSNrupdLo0kXQiev76D5Wu2HeGpVuBqmMokvS5vzcW4v-doSlJUMV6ZNMeVVt5dGUrOTaOu06EAiXCgA5Prg7BrARVIjM_DeEKUJNJ1PyMPV3X3mU-kTd0bohVgY5QpFllsFiOO7"/>
+</div>
+<div class="relative z-20 text-center px-6 max-w-4xl">
+<div class="inline-block px-4 py-1 mb-6 border border-primary/40 bg-primary/10 rounded-full">
+<span class="text-primary text-xs font-bold uppercase tracking-[0.3em]">Lagos, Nigeria</span>
+</div>
+<h1 class="text-5xl md:text-8xl font-bold text-white leading-tight tracking-tighter mb-8">
+                    Translating Your <span class="text-primary">Streetwear</span> Ideas into Reality.
+                </h1>
+<div class="green-line-accent mb-8"></div>
+<div class="flex items-center justify-between max-w-xl mx-auto mb-10">
+    <p class="text-sm md:text-base text-slate-300 font-body font-light">
+        Premium manufacturing and precision printing for the modern streetwear vanguard.
+    </p>
+    <button class="group flex items-center gap-3 bg-white text-background-dark px-10 py-5 rounded-full text-lg font-body font-bold uppercase tracking-tighter hover:bg-primary transition-colors duration-300">
+        Get Started
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+    </button>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-24 px-6 bg-background-dark" id="services">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+<div>
+<h2 class="text-primary text-sm font-bold uppercase tracking-[0.5em] mb-4">Core Capabilities</h2>
+<h3 class="text-4xl md:text-6xl font-bold text-white tracking-tighter">Manufacturing &amp; Beyond</h3>
+</div>
+<p class="text-slate-400 max-w-md font-light">
+                        From initial concept mockups to final poly-bagged delivery, we provide a full-spectrum production ecosystem.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Manufacturing -->
+<div class="group relative overflow-hidden rounded-xl bg-slate-900 border border-white/5 hover:border-primary/50 transition-all duration-500">
+<div class="aspect-[4/5] overflow-hidden">
+<img alt="Manufacturing process" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" data-alt="Premium heavy cotton t-shirt manufacturing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkJbQjAKkl8b2LO5_aRVfaC6qV8LSH1P6azhUNuTlikKkVRoonvakFIV8XDIADgNGWdEdvU4BAY1l7v-waAtAIwkDTVuAauuLUMooohI6lVVRyyI6qdoNEmV4vuTyJGwKIqg2UQ4d7DeE-DTUB5_In4IfXKEuGoo1O8Hs3NH6GNSpXrBI2Ww2q27c2UOLunL7ihd3uVJ2PDIN09nUowZPJyr7rAPi39iOsB-MhjvceeRBYTaHFoyfFSQ3LZDEY3EOP88dnU725Is9e"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent p-6 flex flex-col justify-end">
+<h4 class="text-2xl font-bold text-white mb-2">Manufacturing</h4>
+<p class="text-slate-400 text-sm group-hover:text-primary transition-colors">T-shirts, hoodies, cargo pants &amp; custom cut-and-sew.</p>
+</div>
+</div>
+<!-- Accessories -->
+<div class="group relative overflow-hidden rounded-xl bg-slate-900 border border-white/5 hover:border-primary/50 transition-all duration-500">
+<div class="aspect-[4/5] overflow-hidden">
+<img alt="Accessories production" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" data-alt="Streetwear accessories like hats and socks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxbCPIFwbxRqr47lRqwa-SQMW-rujl6BjryEmTg5rvQnkWbzyuxHHedxV0gaqzghk1iMzCDaZWqIOPGlP7gelZ9ynBhAQDy6RtoGBQAE4bJ3Kj8GiAVN817Zj--OZ9dumIvOMuHJqSuV6Dk6fksyY_FLndNWRKDj5t7tIhRqeu496iBg35uXHOP3Atra-L7qYWxBFTw5dcGZ_HcBhIDs_0m4YPeZu4sug92FNNFw8lir6CTxUO8sy-wFmNNKE--akl-BpWdOk7aKvV"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent p-6 flex flex-col justify-end">
+<h4 class="text-2xl font-bold text-white mb-2">Accessories</h4>
+<p class="text-slate-400 text-sm group-hover:text-primary transition-colors">Trucker hats, premium socks, and headwear.</p>
+</div>
+</div>
+<!-- Design Support -->
+<div class="group relative overflow-hidden rounded-xl bg-slate-900 border border-white/5 hover:border-primary/50 transition-all duration-500">
+<div class="aspect-[4/5] overflow-hidden">
+<img alt="Design support" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" data-alt="Digital mockups and technical garment packs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJVtT8EDqZkqf8nexmvNrvOa1_OeWkfrDPxm3TZFpGp5M8U5IwsyfWsD2jftL6v3CQ7bvjxbup6FVQTDNDXspcel60QPNkVBIQO8EnXKXKmKVssve8MiEDJujb5f7B1PK_4myhHkkUgF7AX1mgOzkXIZFxSNUVwsh8Ki0kN-j488Obtl8e6FwtHbbuQBaBos72Z3uX-cC99k51Y7wTUSFJARWSSU-SsxMg85q4ZIGc9YyGTz1wOlttMWJ1JQDn3sGBS3wwqxe2L-DS"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent p-6 flex flex-col justify-end">
+<h4 class="text-2xl font-bold text-white mb-2">Design Support</h4>
+<p class="text-slate-400 text-sm group-hover:text-primary transition-colors">Digital Mockups, Tech Packs &amp; Pattern Making.</p>
+</div>
+</div>
+<!-- Branding -->
+<div class="group relative overflow-hidden rounded-xl bg-slate-900 border border-white/5 hover:border-primary/50 transition-all duration-500">
+<div class="aspect-[4/5] overflow-hidden">
+<img alt="Branding and packaging" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" data-alt="Premium ziplock bag packaging for apparel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCozVyYn3koE5kwDuxQXEpm6lQos4Q3vpze9SWemywamDRJkSsGlngeSktauSLPxFpn0ORm03Nh7KLMAFennKRjDjmSsc1viLCPwnE47e_eQw-idsZBUgXaipeOJDRhLMKDRxi8Kvfj0az2xZCWn1OsUC2XluMMkVid5d4NnRCt2xejMDiUPiJQTH0wD-mbsyt8F41dZicTNY4E2GzCWCePCSamHjBtOHiPfC0RoYQ0TdtqT_h4vA2J8UYE8K0d7ec-PifruHujKBng"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent p-6 flex flex-col justify-end">
+<h4 class="text-2xl font-bold text-white mb-2">Branding</h4>
+<p class="text-slate-400 text-sm group-hover:text-primary transition-colors">Custom Ziplock bags, tags, and premium packaging.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Philosophy Section -->
+<section class="py-24 px-6 border-y border-white/5" id="philosophy">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/20 blur-[100px] rounded-full"></div>
+<h2 class="text-primary text-sm font-bold uppercase tracking-[0.5em] mb-6 italic underline decoration-2 underline-offset-8">Our Philosophy</h2>
+<h3 class="text-5xl md:text-7xl font-bold text-white tracking-tighter mb-10">Quality First. <br/>Second. &amp; Third.</h3>
+<p class="text-xl text-slate-400 font-light leading-relaxed mb-12">
+                            We don't just print on blanks; we engineer garments. Every thread and every ink drop is a testament to our commitment to the Lagos creative scene.
+                        </p>
+<div class="space-y-8">
+<div class="flex gap-6 items-start">
+<span class="text-primary text-2xl font-bold font-display italic">01</span>
+<div>
+<h4 class="text-xl font-bold text-white mb-2">Fabric Sourcing</h4>
+<p class="text-slate-400 text-sm">Global procurement of high-gsm cotton and technical performance fabrics.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<span class="text-primary text-2xl font-bold font-display italic">02</span>
+<div>
+<h4 class="text-xl font-bold text-white mb-2">Sample Creation</h4>
+<p class="text-slate-400 text-sm">Rigorous prototyping to ensure fit, drape, and silhouette match your vision.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<span class="text-primary text-2xl font-bold font-display italic">03</span>
+<div>
+<h4 class="text-xl font-bold text-white mb-2">Quality Checks</h4>
+<p class="text-slate-400 text-sm">Four-stage inspection process before any garment leaves our facility.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/5">
+<img alt="Textile quality check" class="w-full aspect-square object-cover" data-alt="Close up of fabric quality inspection" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA58YPFfdSvrIGP__g7rUKeIc6RKFOemS4_C91SImIwojtSUpb2lEDZ7eGDHOb0tFQuvzbRTA9dPsnPHpsORVuH0tkZlZHxeYjtxZud19HOiN4UQzNtTuE3iSfhbpM4B5UJ2FMXAR-z9ZqCIvO-qNcE_kHCaihiCJie-U7Kk6datNcL1Xvyeh7JHmXWUxJyhbglVSfauZLBV6xJuFGdcq-kYkvqPqCo5tumEmDsVZfmsEkr_ZZ5LzQr9ifzM4GcI-gTIFivnrCN0AeZ"/>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+<div class="flex items-center gap-4">
+<div class="w-12 h-1 bg-primary"></div>
+<span class="text-white text-xs font-bold tracking-[0.4em] uppercase">No Compromise</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 px-6" id="contact">
+<div class="max-w-4xl mx-auto text-center border-2 border-primary/20 rounded-3xl p-12 md:p-20 relative overflow-hidden bg-primary/5">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 blur-[80px] rounded-full"></div>
+<h2 class="text-4xl md:text-6xl font-bold text-white tracking-tighter mb-8 italic uppercase">Ready to elevate <br/>your brand?</h2>
+<div class="green-line-accent mb-12"></div>
+<a class="inline-flex items-center gap-4 bg-primary text-background-dark px-12 py-6 rounded-full text-xl font-bold uppercase tracking-tighter hover:scale-105 transition-transform shadow-lg shadow-primary/20" href="https://wa.me/2347045995023">
+<span class="material-symbols-outlined">chat</span>
+                    Start WhatsApp Production
+                </a>
+<p class="mt-8 text-slate-400 text-sm font-medium tracking-widest">+234 704 599 5023</p>
+</div>
+</section>
+<!-- Info / Disclaimer Section -->
+<section class="py-12 px-6 border-t border-white/5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 opacity-60">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">warning</span>
+<span class="text-sm font-bold uppercase tracking-[0.2em] text-white">Notice: WE DON'T TRAIN</span>
+</div>
+<p class="text-xs text-slate-400 text-center md:text-left max-w-sm">
+                    StephOnYourFit is a dedicated manufacturing and printing house. We focus exclusively on production and do not offer training or apprenticeship programs.
+                </p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background-dark border-t border-white/5 py-12 px-6">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+<div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary text-2xl">apparel</span>
+<h2 class="text-xl font-bold tracking-tighter text-slate-100">SOYF</h2>
+</div>
+<p class="text-slate-400 text-sm leading-relaxed mb-6">
+                    Lagos based streetwear specialists. Bringing high-end production standards to the local ecosystem.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-primary transition-colors text-slate-400 hover:text-primary" href="#">
+<span class="material-symbols-outlined text-sm">public</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold uppercase tracking-widest mb-6">Navigation</h4>
+<ul class="space-y-4 text-sm text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Services</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Our Philosophy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Start Production</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold uppercase tracking-widest mb-6">Location</h4>
+<p class="text-sm text-slate-400 leading-relaxed">
+                    Main Workshop, Ikeja District<br/>
+                    Lagos, Nigeria<br/><br/>
+                    Mon - Fri: 09:00 - 18:00
+                </p>
+</div>
+</div>
+</div>
+    <div class="max-w-7xl mx-auto pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-[10px] text-slate-500 uppercase tracking-widest">© 2024 STEPHONYOURFIT. ALL RIGHTS RESERVED.</p>
+        <p class="text-[10px] text-slate-500 uppercase tracking-widest">DESIGNED FOR THE STREETS.</p>
+    </div>
+    <div class="w-full text-center mt-8 -mx-6">
+        <h1 class="text-6xl md:text-8xl font-serif text-white opacity-90 hover:opacity-60 transition-opacity duration-300">
+            SOPHONYOURFIT
+        </h1>
+    </div>
+</footer>
+</body></html>

@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Manufacturing Brand - Home</title>
+  <!-- Tailwind CDN with form and container query plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Google fonts used in design -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <!-- Montserrat for header text -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+  <!-- Noto Serif for hero main text & Raleway for body/smaller text -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                      "primary": "#255F36",
+                      "background-light": "#f7f8f5",
+                      "background-dark": "#172210",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "header": ["Montserrat", "sans-serif"],
+                        "serif": ["Noto Serif", "serif"],
+                        "body": ["Raleway", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Raleway', sans-serif;
+        }
+        .neon-border {
+          border: 1px solid rgba(37, 95, 54, 0.3);
+        }
+        .green-line-accent {
+          background: linear-gradient(90deg, transparent 0%, #255F36 50%, transparent 100%);
+          height: 1px;
+          width: 100%;
+        }
+
+        /* Catalogue Card Styles */
+        .catalogue-card {
+          width: 100%;
+          aspect-ratio: 3/4;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          background: white;
+          border: none;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+        .catalogue-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 24px rgba(37, 95, 54, 0.15);
+        }
+        .catalogue-card-image {
+          width: 100%;
+          aspect-ratio: 1;
+          object-fit: cover;
+        }
+        .catalogue-card-content {
+          flex: 1;
+          padding: 1.25rem;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .catalogue-card-title {
+          font-family: 'Noto Serif', serif;
+          font-size: 1rem;
+          font-weight: 400;
+          color: #000;
+          margin-bottom: 0.5rem;
+          line-height: 1.4;
+        }
+        .catalogue-card-price {
+          font-family: 'Noto Serif', serif;
+          font-size: 0.875rem;
+          color: #255F36;
+          font-weight: 400;
+          margin-bottom: 0.75rem;
+        }
+        .catalogue-view-btn {
+          background: #255F36;
+          color: white;
+          border: none;
+          padding: 0.625rem 1rem;
+          font-family: 'Raleway', sans-serif;
+          font-size: 0.85rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background 0.3s ease;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+        .catalogue-view-btn:hover {
+          background: #1d4c2b;
+        }
+        /* Modal Styles */
+        .catalogue-modal {
+          display: none;
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.85);
+          z-index: 50;
+          align-items: center;
+          justify-content: center;
+          padding: 1rem;
+        }
+        .catalogue-modal.active {
+          display: flex;
+        }
+        .catalogue-modal-content {
+          background: white;
+          width: 100%;
+          max-width: 900px;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+          padding: 2rem;
+          position: relative;
+          animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+          from { transform: translateY(30px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+        @media (max-width: 768px) {
+          .catalogue-modal-content {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            padding: 1.5rem;
+          }
+        }
+        .catalogue-modal-image-container {
+          position: relative;
+          aspect-ratio: 1;
+          overflow: hidden;
+        }
+        .catalogue-modal-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .catalogue-modal-toggle-btn {
+          position: absolute;
+          bottom: 1rem;
+          left: 50%;
+          transform: translateX(-50%);
+          background: #255F36;
+          color: white;
+          border: none;
+          padding: 0.5rem 1rem;
+          font-family: 'Raleway', sans-serif;
+          font-size: 0.75rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background 0.3s ease;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          z-index: 10;
+        }
+        .catalogue-modal-toggle-btn:hover {
+          background: #1d4c2b;
+        }
+        .catalogue-modal-details {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          padding: 1rem 0;
+        }
+        .catalogue-modal-title {
+          font-family: 'Noto Serif', serif;
+          font-size: 1.75rem;
+          font-weight: 400;
+          color: #000;
+          margin-bottom: 0.75rem;
+          line-height: 1.3;
+        }
+        .catalogue-modal-price {
+          font-family: 'Noto Serif', serif;
+          font-size: 1.25rem;
+          font-weight: 400;
+          color: #255F36;
+          margin-bottom: 1.5rem;
+        }
+        .catalogue-modal-description {
+          font-family: 'Raleway', sans-serif;
+          font-size: 0.95rem;
+          color: #333;
+          line-height: 1.6;
+          margin-bottom: 1.5rem;
+          list-style: none;
+          padding-left: 0;
+        }
+        .catalogue-modal-description li {
+          margin-bottom: 0.5rem;
+          display: flex;
+          align-items: flex-start;
+        }
+        .catalogue-modal-description li:before {
+          content: "•";
+          color: #255F36;
+          font-weight: bold;
+          margin-right: 0.75rem;
+        }
+        .catalogue-modal-close {
+          position: absolute;
+          top: 1rem;
+          right: 1rem;
+          background: none;
+          border: none;
+          font-size: 2rem;
+          cursor: pointer;
+          color: #000;
+          width: 2.5rem;
+          height: 2.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: color 0.3s ease;
+        }
+        .catalogue-modal-close:hover {
+          color: #255F36;
+        }
+        /* image slideshow animation (2s per slide) */
+        @keyframes slideFade {
+            0%,16.66% { opacity: 1; }
+            20%,100% { opacity: 0; }
+        }
+        .slideshow-item {
+            animation: slideFade 8s infinite;
+        }
+        .slideshow-item:nth-child(2) { animation-delay: 2s; }
+        .slideshow-item:nth-child(3) { animation-delay: 4s; }
+        .slideshow-item:nth-child(4) { animation-delay: 6s; }
+        /* slanted marquee wrapper */
+        .marquee-wrapper {
+          position: relative;
+          top: -7rem;
+          overflow: visible;
+          background: #d4e86f; /* original bright marquee tint */
+          transform: rotate(-3deg);
+          transform-origin: center;
+          margin: 0;
+          padding: 0.4rem 0;
+          width: 100%;
+          z-index: 30;
+        }
+        .marquee {
+            display: flex;
+            width: max-content;
+            animation: scroll 12s linear infinite;
+            padding: 0 2rem;
+        }
+        .marquee span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #000;
+            margin-right: 1rem;
+            white-space: nowrap;
+        }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        /* rotating logo on marquee */
+        .marquee-logo {
+          position: absolute;
+          top: 50%;
+          left: 5%;
+          width: 8rem;
+          height: 8rem;
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 40;
+          animation: spin 20s linear infinite; /* slow continuous spin */
+        }
+        @keyframes spin {
+          from { transform: translate(-50%, -50%) rotate(0deg); }
+          to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        /* button hover color variants */
+        button:hover, a.button:hover {
+            background-color: #4CAF50; /* example darker green */
+            color: #fff;
+        }
+        /* button base styling */
+        button, a.button {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        /* slide markup remains but no movement */
+        button .btn-text,
+        button .btn-text-alt,
+        a.button .btn-text,
+        a.button .btn-text-alt {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+    </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+  <header class="sticky top-0 z-50 w-full border-b border-primary/20 bg-white">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">apparel</span>
+<h1 class="text-2xl font-extrabold tracking-tighter text-black font-header">SOYF</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+  <a class="text-sm font-extrabold text-black hover:text-primary transition-colors duration-300 ease-in-out uppercase tracking-widest font-header" href="#services">Services</a>
+  <a class="text-sm font-extrabold text-black hover:text-primary transition-colors duration-300 ease-in-out uppercase tracking-widest font-header" href="#catalogue">Catalogue</a>
+  <a class="text-sm font-extrabold text-black hover:text-primary transition-colors duration-300 ease-in-out uppercase tracking-widest font-header" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-white px-6 py-2 rounded-full text-sm font-extrabold uppercase tracking-tighter hover:scale-105 transition-transform transition-colors duration-300 ease-in-out hover:bg-primary/90 font-header">
+                    <span class="btn-text">Start Production</span>
+                </button>
+</div>
+</div>
+</header>
+
+  <main>
+<!-- Hero Section -->
+<section class="relative bg-[#1d4c2b] overflow-visible" style="clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); z-index: 10;">
+  <div class="relative h-[75vh] flex items-center justify-start bg-[#1d4c2b]">
+    <!-- Text content (65%) -->
+    <div class="w-[65%] h-full flex items-center pl-12">
+      <div class="relative z-20 text-left px-6 max-w-2xl">
+        <h1 class="text-3xl md:text-6xl font-serif font-bold text-white leading-tight tracking-tighter mb-6">
+                          Translating Your <span class="hero-bright-green">Streetwear</span> Ideas into Reality.
+                        </h1>
+<div class="flex items-center justify-between max-w-2xl mb-8">
+                          <p class="text-base md:text-lg text-slate-300 font-body font-light">
+                            Built for the culture. Designed in Lagos. Made for the world. High-street essentials that hit different.
+                          </p>
+                          <button class="group flex items-center gap-3 bg-white text-background-dark px-8 py-2 rounded-full text-lg font-body font-bold uppercase tracking-tighter hover:bg-[#2e7f45] transition-colors duration-300 whitespace-nowrap flex-shrink-0">
+                            <span class="btn-text">Get Started</span>
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                          </button>
+                        </div>
+      </div>
+    </div>
+    <!-- Image slideshow (35%) -->
+    <div class="w-[35%] h-full overflow-hidden relative z-30">
+      <div class="relative h-full w-full">
+        <img src="imagesheader/white-joggers-with-drawstring-isolated-on-transparent-background-blank-sweatpants-mockup-with-wrinkles-apparel-fashion-clothing-png.png" alt="joggers" class="absolute inset-0 w-full h-full object-cover opacity-0 slideshow-item" />
+        <img src="imagesheader/t-shirt-design-mockup-new-black-color-on-transparent-background-_11558604.png" alt="tshirt" class="absolute inset-0 w-full h-full object-cover opacity-0 slideshow-item" />
+        <img src="imagesheader/pngtree-winter-hoodie-mockup-png-image_14276269.png" alt="hoodie" class="absolute inset-0 w-full h-full object-cover opacity-0 slideshow-item" />
+        <img src="imagesheader/navy-blue-stylish-baseball-cap-isolated-on-transparent-background-png.png" alt="cap" class="absolute inset-0 w-full h-full object-cover opacity-0 slideshow-item" />
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- slanted infinite marquee below hero -->
+  <div class="marquee-wrapper mt-[2rem]">
+    <img src="logo.jpg" alt="logo" class="marquee-logo" />
+    <div class="marquee">
+      <span>Hoodies</span>
+      <span>Joggers</span>
+      <span>Cargo Pants</span>
+      <span>T-Shirts</span>
+      <span>Outerwear</span>
+      <span>Hoodies</span>
+      <span>Joggers</span>
+      <span>Cargo Pants</span>
+      <span>T-Shirts</span>
+      <span>Outerwear</span>
+      <span>Hoodies</span>
+      <span>Joggers</span>
+      <span>Cargo Pants</span>
+      <span>T-Shirts</span>
+      <span>Outerwear</span>
+    </div>
+  </div>
+
+  <!-- Catalogue Section (What We Offer) -->
+  <section class="py-8 px-6 bg-background-light mt-[-6rem]" id="catalogue">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-20 flex justify-end">
+        <div class="text-right">
+          <h2 class="text-primary text-sm font-bold uppercase tracking-[0.5em] mb-4 font-header">Our Collection</h2>
+          <h3 class="text-4xl md:text-6xl font-bold text-black tracking-tighter font-header">Catalogue</h3>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Head gear collection - Item 1 -->
+        <div class="catalogue-card" onclick="openModal(this, 0)">
+          <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=400&fit=crop" alt="Trucker hat" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">12pcs Trucker hat (with print)</h3>
+              <p class="catalogue-card-price">NGN 102,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=400&fit=crop" alt="Trucker hat"/>
+              <h3>12pcs Trucker hat (with print)</h3>
+              <p>NGN 102,000.00</p>
+              <ul>
+                <li>Trucker Hat with Single Print: ₦8,500 per piece</li>
+                <li>MOQ: 12 pieces per design (cap colors can be mixed)</li>
+                <li>Additional Design: Any extra design or logo attracts an additional ₦1,500 per piece</li>
+                <li>Print options: DTF, flex, flock, glow-in-the-dark, reflective, screen printing</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=400&fit=crop" alt="Plain trucker hat"/>
+              <h3>20pcs Plain Trucker hat</h3>
+              <p>NGN 110,000.00</p>
+              <ul>
+                <li>Plain Trucker: ₦5,500 per piece</li>
+                <li>MOQ: 20 pieces (cap colors can be mixed)</li>
+                <li>Additional Design: Any extra design or logo attracts an additional ₦1,500 per piece</li>
+                <li>Discounts available for orders of 200 pieces & above</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tank top collection - Item 1 -->
+        <div class="catalogue-card" onclick="openModal(this, 1)">
+          <img src="https://images.unsplash.com/photo-1586777077309-b269519bbbe9?w=400&h=400&fit=crop" alt="Rib tank top" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">12pcs Rib Muscles Cotton Tank Top</h3>
+              <p class="catalogue-card-price">NGN 204,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1586777077309-b269519bbbe9?w=400&h=400&fit=crop" alt="Rib tank top"/>
+              <h3>12pcs Rib Muscles Cotton Tank Top</h3>
+              <p>NGN 204,000.00</p>
+              <ul>
+                <li>Custom made quality - 220gram</li>
+                <li>Print options: DTF, Logo embroidery, Vinyl print (flex or flock), Silicone/rubber print</li>
+                <li>Prices apply for small-2xl (3xl-4xl cost extra fee)</li>
+                <li>MOQ: 12pcs and above</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1586777077309-b269519bbbe9?w=400&h=400&fit=crop" alt="Colorblock tank top"/>
+              <h3>12pcs Muscle Men Colorblock Tank Top</h3>
+              <p>NGN 204,000.00</p>
+              <ul>
+                <li>Custom made quality - 220gram</li>
+                <li>Print options: DTF, Logo embroidery, Vinyl print, Silicone/rubber print</li>
+                <li>Sizes small-2xl (3xl-4xl extra fee)</li>
+                <li>MOQ: 12pcs and above</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- T-shirts collection - Item 1 -->
+        <div class="catalogue-card" onclick="openModal(this, 2)">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop" alt="DTG T-shirt" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">DTG Direct to Garment 350gsm T-shirts</h3>
+              <p class="catalogue-card-price">NGN 2,500,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop" alt="DTG T-shirt"/>
+              <h3>DTG Direct to Garment 350gsm T-shirts</h3>
+              <p>NGN 2,500,000.00</p>
+              <ul>
+                <li>Front & back print: N50,000 per piece x 50pcs</li>
+                <li>MOQ: Minimum order quantity is 50 pieces</li>
+                <li>Imported premium quality - be intentional with design</li>
+                <li>Have your mockups and designs ready before contacting</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop" alt="Premium T-shirt"/>
+              <h3>350g Premium Quality T-shirt</h3>
+              <p>NGN 420,000.00</p>
+              <ul>
+                <li>Front & Back Print (A2): ₦420,000 for 12 pcs</li>
+                <li>Single Unit Print (A2): ₦360,000 for 12 pcs</li>
+                <li>Pocket Logo Print: ₦342,000 for 12 pcs</li>
+                <li>MOQ: 12 pieces</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lounge set collection - Item 1 -->
+        <div class="catalogue-card" onclick="openModal(this, 3)">
+          <img src="https://images.unsplash.com/photo-1556821552-5ef63fd90e38?w=400&h=400&fit=crop" alt="Hoodie set" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">12pcs Hoodie & Sweat-pant set</h3>
+              <p class="catalogue-card-price">NGN 540,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1556821552-5ef63fd90e38?w=400&h=400&fit=crop" alt="Hoodie set"/>
+              <h3>12pcs Hoodie & Sweat-pant set</h3>
+              <p>NGN 540,000.00</p>
+              <ul>
+                <li>Print Options: DTF, Logo Embroidery, Vinyl Print (Flex or Flock), Silicone</li>
+                <li>Please have a blueprint or tech pack ready</li>
+                <li>MOQ: 12 pieces</li>
+                <li>Customization available beyond MOQ</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1556821552-5ef63fd90e38?w=400&h=400&fit=crop" alt="Tracksuit"/>
+              <h3>12pcs Tracksuit</h3>
+              <p>NGN 540,000.00</p>
+              <ul>
+                <li>Fabric Type Options: Nylon, Polyester, Cotton blends</li>
+                <li>Nylon is a synthetic material that is strong, lightweight, and elastic</li>
+                <li>Please have your blueprint or tech pack ready</li>
+                <li>MOQ: 12 pieces and above</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jersey collection - Item 1 -->
+        <div class="catalogue-card" onclick="openModal(this, 4)">
+          <img src="https://images.unsplash.com/photo-1612037782180-69852db248c0?w=400&h=400&fit=crop" alt="Sport Jersey" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">12pcs Polyester Sport Jersey</h3>
+              <p class="catalogue-card-price">NGN 300,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1612037782180-69852db248c0?w=400&h=400&fit=crop" alt="Sport Jersey"/>
+              <h3>12pcs Polyester Sport Jersey</h3>
+              <p>NGN 300,000.00</p>
+              <ul>
+                <li>Print Options: DTF & Sublimation, Logo Embroidery & Sublimation, Vinyl Print (Flex or Flock) & Sublimation, Silicone/Rubber Print & Sublimation</li>
+                <li>Sizes S–2XL (3XL–4XL extra fee)</li>
+                <li>MOQ: 12 pieces and above</li>
+                <li>Send your mockup or tech pack for accurate pricing</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1612037782180-69852db248c0?w=400&h=400&fit=crop" alt="NFL Jersey"/>
+              <h3>12pcs NFL Polyester/Cotton Mixed Jerseys</h3>
+              <p>NGN 360,000.00</p>
+              <ul>
+                <li>Print Options: DTF & Sublimation, Logo Embroidery & Sublimation, Vinyl Print & Sublimation, Silicone/Rubber Print & Sublimation</li>
+                <li>Sizes S–2XL (3XL–4XL extra fee)</li>
+                <li>MOQ: 12 pieces and above</li>
+                <li>Premium quality blend material</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collar T-shirt collection - Item 1 -->
+        <div class="catalogue-card" onclick="openModal(this, 5)">
+          <img src="https://images.unsplash.com/photo-1554062407-98eeb64c6a62?w=400&h=400&fit=crop" alt="Crop Boxy T-shirt" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">12pcs Strip Crop Boxy T-shirt</h3>
+              <p class="catalogue-card-price">NGN 420,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1554062407-98eeb64c6a62?w=400&h=400&fit=crop" alt="Crop Boxy T-shirt"/>
+              <h3>12pcs Strip Crop Boxy T-shirt</h3>
+              <p>NGN 420,000.00</p>
+              <ul>
+                <li>Print Options: DTF, Logo Embroidery, Vinyl Print (Flex or Flock), Silicone/Rubber Print, Screen Print</li>
+                <li>Sizes S–2XL (3XL–4XL extra fee)</li>
+                <li>MOQ: 12 pieces and above</li>
+                <li>Send your mockup or tech pack for accurate pricing</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1554062407-98eeb64c6a62?w=400&h=400&fit=crop" alt="Crop Boxy T-shirt 2"/>
+              <h3>12pcs Strip Crop Boxy T-shirt (Variant)</h3>
+              <p>NGN 420,000.00</p>
+              <ul>
+                <li>Print Options: DTF, Logo Embroidery, Vinyl Print (Flex or Flock), Silicone/Rubber Print, Screen Print</li>
+                <li>Sizes S–2XL (3XL–4XL extra fee)</li>
+                <li>MOQ: 12 pieces and above</li>
+                <li>Premium modern styling and comfort</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Branding - Tags & Thank you card - Item 1 -->
+        <div class="catalogue-card" onclick="openModal(this, 6)">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop" alt="Branding tags" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">Tags & Thank You Cards</h3>
+              <p class="catalogue-card-price">NGN 25,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop" alt="Branding tags"/>
+              <h3>Tags & Thank You Cards</h3>
+              <p>NGN 25,000.00</p>
+              <ul>
+                <li>Thank you card: 100pcs - N25,000 Naira</li>
+                <li>Paper tags: 100pcs - N25,000 Naira</li>
+                <li>Production commences after artwork correction</li>
+                <li>No further corrections allowed once production starts</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop" alt="Woven label"/>
+              <h3>Woven Label 1000pcs</h3>
+              <p>NGN 75,000.00</p>
+              <ul>
+                <li>2.5 x 7.0cm - N75,000</li>
+                <li>3.5 x 7.0cm - N80,000</li>
+                <li>5.0 x 7.0cm - N100,000</li>
+                <li>MOQ 1000pcs can last up to 6 months - 1 year. Production time: 3-4 weeks</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Female collection - Faded tank tops -->
+        <div class="catalogue-card" onclick="openModal(this, 7)">
+          <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&h=400&fit=crop" alt="Faded tank top" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">12pcs Faded Tank Tops</h3>
+              <p class="catalogue-card-price">NGN 240,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&h=400&fit=crop" alt="Faded tank top"/>
+              <h3>12pcs Faded Tank Tops</h3>
+              <p>NGN 240,000.00</p>
+              <ul>
+                <li>Custom made quality - 220gram</li>
+                <li>Print options: DTF, Logo embroidery, Vinyl print (flex or flock), Silicone/rubber print</li>
+                <li>Prices apply for small-2xl (3xl-4xl cost extra fee)</li>
+                <li>MOQ: 12pcs and above</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&h=400&fit=crop" alt="Women's collection"/>
+              <h3>Women's Premium Collection</h3>
+              <p>NGN 240,000.00</p>
+              <ul>
+                <li>Specially curated for female audience</li>
+                <li>Premium fabric quality and fit</li>
+                <li>Available in various colors and prints</li>
+                <li>MOQ: 12 pieces minimum order</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bag collection - Puffer bag -->
+        <div class="catalogue-card" onclick="openModal(this, 8)">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop" alt="Puffer bag" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">12pcs Puffer Bag</h3>
+              <p class="catalogue-card-price">NGN 240,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop" alt="Puffer bag"/>
+              <h3>12pcs Puffer Bag</h3>
+              <p>NGN 240,000.00</p>
+              <ul>
+                <li>Print Options: DTF, Logo Embroidery, Vinyl Print (Flex or Flock), Silicone/Rubber Print, Screen Print</li>
+                <li>MOQ: 12 pieces and above</li>
+                <li>Send your mockup or tech pack for accurate pricing</li>
+                <li>Stylish and durable design for daily use</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop" alt="Tote bag"/>
+              <h3>12pcs Tote Bag (Mini & Max Sizes)</h3>
+              <p>NGN 120,000.00</p>
+              <ul>
+                <li>Mini bag - N10,000 per one</li>
+                <li>Maxi bag - N13,000 per one</li>
+                <li>MOQ: 12 pieces per design</li>
+                <li>Sustainable and practical bags for retailers</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jacket collection - Combat Jackets -->
+        <div class="catalogue-card" onclick="openModal(this, 9)">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16ebc5?w=400&h=400&fit=crop" alt="Combat jacket" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">12pcs Combat Jackets</h3>
+              <p class="catalogue-card-price">NGN 300,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1551028719-00167b16ebc5?w=400&h=400&fit=crop" alt="Combat jacket"/>
+              <h3>12pcs Combat Jackets</h3>
+              <p>NGN 300,000.00</p>
+              <ul>
+                <li>Print Options: DTF, Logo Embroidery, Vinyl Print, Silicone/Rubber Print, Screen Print</li>
+                <li>Fabric Options: Nylon Track or Chinos fabric</li>
+                <li>Sizes S–2XL (3XL–4XL extra fee)</li>
+                <li>MOQ: 12 pieces and above</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1551028719-00167b16ebc5?w=400&h=400&fit=crop" alt="Leather jacket"/>
+              <h3>10pcs Leather Jacket</h3>
+              <p>NGN 360,000.00</p>
+              <ul>
+                <li>Print Options: Logo Embroidery</li>
+                <li>Premium leather quality</li>
+                <li>Sizes S–2XL (3XL–4XL extra fee)</li>
+                <li>MOQ: 10 pieces and above</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Denim and Cargo - Import Denim Jeans -->
+        <div class="catalogue-card" onclick="openModal(this, 10)">
+          <img src="https://images.unsplash.com/photo-1542272604-787c62d465d1?w=400&h=400&fit=crop" alt="Denim jeans" class="catalogue-card-image"/>
+          <div class="catalogue-card-content">
+            <div>
+              <h3 class="catalogue-card-title">12pcs Import Denim Jeans</h3>
+              <p class="catalogue-card-price">NGN 780,000.00</p>
+            </div>
+            <button class="catalogue-view-btn">View</button>
+          </div>
+          <div style="display:none">
+            <div class="modal-item" data-index="0">
+              <img src="https://images.unsplash.com/photo-1542272604-787c62d465d1?w=400&h=400&fit=crop" alt="Denim jeans"/>
+              <h3>12pcs Import Denim Jeans</h3>
+              <p>NGN 780,000.00</p>
+              <ul>
+                <li>Print Options: DTF, Logo Embroidery, Vinyl Print (Flex or Flock), Silicone/Rubber Print, Screen Print</li>
+                <li>Premium imported quality</li>
+                <li>Sizes S–2XL (3XL–4XL extra fee)</li>
+                <li>MOQ: 12 pieces and above</li>
+              </ul>
+            </div>
+            <div class="modal-item" data-index="1">
+              <img src="https://images.unsplash.com/photo-1542272604-787c62d465d1?w=400&h=400&fit=crop" alt="Cargo pants"/>
+              <h3>12pcs Custom Combat Cargo Pants</h3>
+              <p>Custom Pricing</p>
+              <ul>
+                <li>Real price can only be factored when you provide mockup, blueprint or tech pack</li>
+                <li>We don't make samples or single units</li>
+                <li>MOQ: 12pcs for cargo pants (higher MOQ = lower price)</li>
+                <li>Contact us with your specifications for accurate quote</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="catalogueModal" class="catalogue-modal">
+    <div class="catalogue-modal-content">
+      <button class="catalogue-modal-close" onclick="closeModal()">×</button>
+      <div class="catalogue-modal-image-container">
+        <img id="modalImage" src="" alt="" class="catalogue-modal-image"/>
+        <button class="catalogue-modal-toggle-btn" id="toggleItemBtn" onclick="toggleModalItem()">Next Item</button>
+      </div>
+      <div class="catalogue-modal-details">
+        <h2 class="catalogue-modal-title" id="modalTitle"></h2>
+        <p class="catalogue-modal-price" id="modalPrice"></p>
+        <ul class="catalogue-modal-description" id="modalDescription"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section class="py-24 px-6 bg-white" id="services">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16">
+        <h2 class="text-primary text-sm font-bold uppercase tracking-[0.5em] mb-4 font-header">What We Offer</h2>
+        <h3 class="text-4xl md:text-6xl font-bold text-black tracking-tighter font-header">Premium Services</h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+          <h4 class="text-2xl font-bold text-black mb-4 font-header">Custom Manufacturing</h4>
+          <p class="text-slate-600 leading-relaxed">High-quality production of hoodies, joggers, cargo pants, t-shirts and custom outerwear tailored to your brand.</p>
+        </div>
+        <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+          <h4 class="text-2xl font-bold text-black mb-4 font-header">Design Support</h4>
+          <p class="text-slate-600 leading-relaxed">Our team provides digital mockups, technical packs, and pattern-making expertise to bring your vision to life.</p>
+        </div>
+        <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+          <h4 class="text-2xl font-bold text-black mb-4 font-header">Worldwide Shipping</h4>
+          <p class="text-slate-600 leading-relaxed">Fast and reliable worldwide shipping to get your products where they need to be, when they need to be there.</p>
+        </div>
+        <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+          <h4 class="text-2xl font-bold text-black mb-4 font-header">Premium Quality</h4>
+          <p class="text-slate-600 leading-relaxed">Every piece is crafted with attention to detail, using the finest materials available for the modern streetwear enthusiast.</p>
+        </div>
+        <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+          <h4 class="text-2xl font-bold text-black mb-4 font-header">Quick Turnaround</h4>
+          <p class="text-slate-600 leading-relaxed">We understand that timing is everything. Get your orders completed and shipped quickly without compromising quality.</p>
+        </div>
+        <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+          <h4 class="text-2xl font-bold text-black mb-4 font-header">Made in Lagos</h4>
+          <p class="text-slate-600 leading-relaxed">Proudly supporting the Nigerian creative economy. We manufacture locally while serving a global audience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end of main content -->
+</main>
+
+<!-- Footer -->
+<footer class="bg-background-dark border-t border-white/5 py-12 px-6">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+    <div>
+      <div class="flex items-center gap-2 mb-6">
+        <span class="material-symbols-outlined text-primary text-2xl">apparel</span>
+        <h2 class="text-xl font-bold tracking-tighter text-slate-100">SOYF</h2>
+      </div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-6">
+        Lagos based streetwear specialists. Bringing high-end production standards to the local ecosystem.
+      </p>
+      <div class="flex gap-4">
+        <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-primary transition-colors text-slate-400 hover:text-primary" href="#">
+          <span class="material-symbols-outlined text-sm">public</span>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-white font-bold uppercase tracking-widest mb-6">Navigation</h4>
+      <ul class="space-y-4 text-sm text-slate-400">
+        <li><a class="hover:text-primary transition-colors" href="#services">Services</a></li>
+        <li><a class="hover:text-primary transition-colors" href="#catalogue">Catalogue</a></li>
+        <li><a class="hover:text-primary transition-colors" href="#">Start Production</a></li>
+        <li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-bold uppercase tracking-widest mb-6">Location</h4>
+      <p class="text-sm text-slate-400 leading-relaxed">
+        Main Workshop, Ikeja District<br/>
+        Lagos, Nigeria<br/><br/>
+        Mon - Fri: 09:00 - 18:00
+      </p>
+    </div>
+  </div>
+  <div class="w-full overflow-visible mt-8">
+    <h1 class="m-0 w-screen text-[22vw] md:text-[12vw] leading-none font-serif text-white opacity-90 hover:opacity-60 transition-opacity duration-300 tracking-tight" style="margin:0;padding:0;transform:translateX(-50%);position:relative;left:50%;">
+      SOPHONYOURFIT
+    </h1>
+  </div>
+
+  <div class="max-w-7xl mx-auto pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+    <p class="text-[10px] text-slate-500 uppercase tracking-widest">© 2024 STEPHONYOURFIT. ALL RIGHTS RESERVED.</p>
+    <p class="text-[10px] text-slate-500 uppercase tracking-widest">DESIGNED FOR THE STREETS.</p>
+  </div>
+</footer>
+
+  <script src="app.js"></script>
+  <script>
+    // marquee and logo animations are continuous (defined in CSS)
+    // no scroll-based motion
+
+    // Catalogue Modal Functions
+    let currentCardIndex = 0;
+    let currentItemIndex = 0;
+
+    function openModal(cardElement, cardIndex) {
+      currentCardIndex = cardIndex;
+      currentItemIndex = 0;
+      
+      const hiddenDiv = cardElement.querySelector('div[style="display:none"]');
+      const firstItem = hiddenDiv.querySelector('.modal-item[data-index="0"]');
+      
+      if (firstItem) {
+        updateModal(firstItem);
+        document.getElementById('catalogueModal').classList.add('active');
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('catalogueModal').classList.remove('active');
+    }
+
+    function toggleModalItem() {
+      const card = document.querySelectorAll('.catalogue-card')[currentCardIndex];
+      const hiddenDiv = card.querySelector('div[style="display:none"]');
+      const nextIndex = currentItemIndex === 0 ? 1 : 0;
+      const nextItem = hiddenDiv.querySelector(`.modal-item[data-index="${nextIndex}"]`);
+      
+      if (nextItem) {
+        currentItemIndex = nextIndex;
+        updateModal(nextItem);
+      }
+    }
+
+    function updateModal(itemElement) {
+      const image = itemElement.querySelector('img').src;
+      const title = itemElement.querySelector('h3').textContent;
+      const price = itemElement.querySelector('p').textContent;
+      const items = itemElement.querySelectorAll('ul li');
+      
+      document.getElementById('modalImage').src = image;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalPrice').textContent = price;
+      
+      const descriptionList = document.getElementById('modalDescription');
+      descriptionList.innerHTML = '';
+      
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item.textContent;
+        descriptionList.appendChild(li);
+      });
+
+      // Update toggle button text
+      const card = document.querySelectorAll('.catalogue-card')[currentCardIndex];
+      const hiddenDiv = card.querySelector('div[style="display:none"]');
+      const hasSecondItem = hiddenDiv.querySelector('.modal-item[data-index="1"]') !== null;
+      const toggleBtn = document.getElementById('toggleItemBtn');
+      toggleBtn.style.display = hasSecondItem ? 'block' : 'none';
+    }
+
+    // Close modal on background click
+    document.getElementById('catalogueModal')?.addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
